@@ -1,4 +1,3 @@
-# Instruction for Contributors
 To update an adventurer's rotation and equipment, you need to edit the adv/*.py file of the adventurer then run the sim.
 
 ## Running
