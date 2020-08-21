@@ -22,10 +22,10 @@ To implement a new adventurer (let's say Gala_Cube), the following files need to
 - `/conf/skillshare.json` can be generated from `dl-datamine` or manually updated with Gala_Cube's skill share.
 - `/conf/chains.json` needs a new entry if Gala_Cube has a unique combination of coab and chain coab. The syntax is same as abilities. Note that the entries are sorted by element, unlike `advconf.json`.
 - `/adv/Gala_Cube.py` should contain the actual implementation, details of how to implement the character varies greatly, look to other adv.py files for inspiration. Consult the [contributor's guide](https://github.com/dl-stuff/dl/wiki/Contributor) for what an typical adv.py looks like 
--- Most of the classes you need are in `/core/advbase.py`
--- Alt combo and alt FS classes are in `/module/x_alt.py`
--- Bleed is in `/module/bleed.py`
--- Skills may behave differently when shared or crash due to lack of adventurer specific attributes. To account for these things, implement the static method `prerun_skillshare(adv, dst)`. There is a dummy function and a dummy class in `/core/dummy.py` to use in place of real classes.
+  - Most of the classes you need are in `/core/advbase.py`
+  - Alt combo and alt FS classes are in `/module/x_alt.py`
+  - Bleed is in `/module/bleed.py`
+  - Skills may behave differently when shared or crash due to lack of adventurer specific attributes. To account for these things, implement the static method `prerun_skillshare(adv, dst)`. There is a dummy function and a dummy class in `/core/dummy.py` to use in place of real classes.
 
 ### Adding a new dragon
 To implement a new dragon, the `/slot/d/<element>.py` file needs to be edited with a new class. 
