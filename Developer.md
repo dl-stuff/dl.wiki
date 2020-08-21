@@ -35,6 +35,7 @@ To implement a new dragon, the `/slot/d/<element>.py` file needs to be edited wi
 - depending on their aura/skill, the `ds_skill` and `oninit` may need to be implemented.
 
 ### Adding a new wyrmprint
+To implement a new wyrmprint, the /slot/a/all.py file needs to be edited with a new class.
 - `att` is the max attack stat
 - `a` is the abilities
 - new abilities on wyrmprints should be implemented in `/ability/__init__.py` since they are more likely to be reused down the line
