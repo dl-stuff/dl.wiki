@@ -33,6 +33,8 @@ Lastly there are 3 config params:
 - `-m` stands for mass sim, required for deploying a slow character
 - `-sp` stands for special, required for deploying a character in the "special" page
 
+New images should be put under `www/dl-sim/pic/character` or any of the other relevant folders. The names of adventurer/dragon/wyrmprint must match the python class names exactly, while the weapons follow a <tier>_<element_<type> convention.
+
 After doing all of that, commit the `www` repository.
 
 ## Updating the UI
