@@ -6,6 +6,10 @@ The `dl` repo should be set up like this:
     deploy.py
     ...
 ```
+In addition, <yourusername>.github.io should be set as your github userpage
+
+## Updating the chart data
+
 To update the chart with new results of an adventurer defined in /adv/adventurer.py:
 ```
 python deploy.py adventurer.py -c
@@ -28,3 +32,10 @@ Lastly there are 3 config params:
 - `-c` stands for combine, which merges all the data. This is required if you want the data to show up in chart
 - `-m` stands for mass sim, required for deploying a slow character
 - `-sp` stands for special, required for deploying a character in the "special" page
+
+After doing all of that, commit the `www` repository.
+
+## Updating the UI
+Make edits in `wwwsrc`, run `npm run serve` to test locally or `npm run build` to build and copy files to `www`. 
+
+Once `www` changes are pushed, return to `wwwsrc` and run the purgh.sh file to update the CN mirror for the chart. (You can view the CN mirror here: https://mushymato.github.io/dl-sim-vue/cn)
