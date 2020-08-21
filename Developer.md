@@ -41,7 +41,7 @@ To implement a new dragon, the `/slot/d/<element>.py` file needs to be edited wi
 
 ## Nitty Gritty Details
 
-### Modifiers - `/core/advbase.py
+### Modifiers - `/core/advbase.py`
 Modifiers refer to damage modifiers used in `dmg_formula`, in `/core/advbase.py`. Each modifier belongs to a type (att, crit, sd, fs, killer) that defines the general target of the modifier and a order where mods of the same order are additive, while mods of different orders are multiplicative. Generally, modifiers should be accessed through abilities and buffs instead of directly, and the value of a modifier should be queried through `self.mod(name)`.
 
 ### Abilities - `/ability/__init__.py`
