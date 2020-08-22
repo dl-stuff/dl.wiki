@@ -26,7 +26,7 @@ from slot.d import * # import dragon classes
 #       you can find the defaults in:
 #           /conf/slot_common.py (prints)
 #           /slot/d/<element>.py (dragons)
-#           /slot/w/<weap type>.py (ePONA)
+#           /slot/w/<weap type>.py (weapons)
 
 # boilerplate
 def module():
