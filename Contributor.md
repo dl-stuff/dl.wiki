@@ -23,7 +23,10 @@ from slot.a import * # import wyrmprint (amulet) classes
 from slot.d import * # import dragon classes
 # note: from slot.w import * imports weapons, but it is rarely used
 # note: some adv.py files lack these imports, because they are using defaults
-#       you can find the defaults in /conf/slot_common.py (prints), /slot/d/<element>.py (dragons), and /slot/w/<weap type>.py (swords)
+#       you can find the defaults in:
+#           /conf/slot_common.py (prints)
+#           /slot/d/<element>.py (dragons)
+#           /slot/w/<weap type>.py (ePONA)
 
 # boilerplate
 def module():
