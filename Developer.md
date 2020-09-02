@@ -75,5 +75,8 @@ Various functions make calls to log to record damage inflicted, skill use, and s
 ### ACL - `/core/acl.py`
 ACL is the domain specific language used for adventurer logic, and this is where it is transpiled to python.
 
-### CTX and Config - `/core/ctx.py` and `/core/config.py`
+### Config - `/core/config.py`
+A dict that supports multilevel attribute access, for holding sim settings.
+
+### CTX - `/core/ctx.py`
 Some black magic stuff.
