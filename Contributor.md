@@ -33,9 +33,6 @@ def module():
     return Xania
 
 class Xania(Adv):
-    # the passives of the adventurer, should be left alone
-    a1 = ('s',0.35)
-
     # conf defines the parameters of the sim
     conf = {}
     conf['slots.a'] = Candy_Couriers()+Me_and_My_Bestie() # must be valid classes as defined in /slot/a/all.py
