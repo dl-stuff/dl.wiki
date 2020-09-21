@@ -1,7 +1,7 @@
 The websim is hosted at https://www.pythonanywhere.com/, the free tier is sufficient.
 
 ## Setting up the repo
-Clone `dl` and then clone `<yourusername>.github.io>` to `/dl/www` (for images), `wwwsrc` is not needed.
+Clone `dl` and then clone `<yourusername>.github.io` to `/dl/www` (for images), `wwwsrc` is not needed.
 
 ## Setting up the Flask API
 The API is contained in `/app/app.py`, follow instructions here: https://help.pythonanywhere.com/pages/Flask/ then modify the .bashrc with this line:
