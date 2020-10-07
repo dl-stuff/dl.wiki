@@ -1,5 +1,5 @@
 ## Some terms
-- "the chart" is https://mushymato.github.io/dl-sim-vue/#/, which is a static page showing DPS of everyone
+- "the chart" is https://wildshinobu.pythonanywhere.com/dl-sim-vue/#/, which is a static page showing DPS of everyone
 - "websim" is https://wildshinobu.pythonanywhere.com/ui/dl_simc.html, which is the GUI for running DPS sims
 
 ## Related repositories
