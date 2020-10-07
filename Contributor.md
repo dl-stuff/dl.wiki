@@ -17,8 +17,8 @@ It's important to understand that sim is not perfect and there can be bugs, big 
 ```
 * 5.863 is time in seconds.
 * The first column generally indicates what kind of entry the line is, 
-** `cast` refers to tapping the skill button.
-** `hitattr` is shown for the first call of that particular damaging hitattr
-** dmg is amount of damage dealt
+  * `cast` refers to tapping the skill button.
+  * `hitattr` is shown for the first call of that particular damaging hitattr.
+  * `dmg` is amount of damage dealt.
 * The second column is generally the name of the associated action, in this case `s1`
 * Columns 3 and on contain various information pertaining to that particular kind of log entry
