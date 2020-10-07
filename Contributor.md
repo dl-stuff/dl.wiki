@@ -1,4 +1,4 @@
-## Updating adventurer's
+## Updating Adventurers
 To update an adventurer's rotation and equipment, you can try things out at https://wildshinobu.pythonanywhere.com/ui/dl_simc.html.
 
 Builds are cached under these rules:
