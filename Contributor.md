@@ -15,7 +15,7 @@ It's important to understand that sim is not perfect and there can be bugs, big 
    7.030: hitattr         ,s1              ,{dmg:11.64/killer:[0.3,['burn']]/afflic:[burn,100,0.803]/iv:1.06667},
    7.030: dmg             ,s1              ,79443.459       ,
 ```
-* 5.863 is time in seconds.
+* The first number (5.863 and 7.030) is time in seconds.
 * The first column generally indicates what kind of entry the line is, 
   * `cast` refers to tapping the skill button.
   * `hitattr` is shown for the first call of that particular damaging hitattr.
