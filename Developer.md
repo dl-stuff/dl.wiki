@@ -7,7 +7,7 @@
 
 [mushymato.github.io](https://github.com/Mushymato/mushymato.github.io): This is the repo of the github userpage currently serving the chart, it is set up as a submodule to `dl`, under `/www`. Since it is a user page, the `mushymato` part should be changed to your username. Of course you can change the deployment structure to deploy it elsewhere as long as you make corresponding changes in `dl` and `dlsim-vue`.
 
-[dl-datamine](https://github.com/dl-stuff/dl-datamine): This is the datamine repo that helps with sim. The only part that directly feeds into sim is [/exporter/SkillShare.py](https://github.com/dl-stuff/dl-datamine/blob/master/exporter/SkillShare.py) but it is vital for determining how new characters work. The pipeline of that repo does not work out of the box as some code related to manifest parsing is not public.
+[dl-datamine](https://github.com/dl-stuff/dl-datamine): This is the datamine repo that helps with sim. The two relevant files are [/exporter/SkillShare.py](https://github.com/dl-stuff/dl-datamine/blob/master/exporter/SkillShare.py) that generates skillshare.json and (/exporter/AdvConf.py)[https://github.com/dl-stuff/dl-datamine/blob/master/exporter/AdvConf.py] which generates adventurer, dragon, weapontype, and wyrmprint conf json files. The pipeline of that repo does not work out of the box as some code related to manifest parsing is not public, but manifests are archived there.
 
 ## Deployment Instructions
 [Chart](https://github.com/dl-stuff/dl/wiki/ChartDeploy)
@@ -18,34 +18,23 @@
 
 ### Adding a new adventurer
 To implement a new adventurer (let's say Gala_Cube), the following files need to be edited:
-- `/conf/advconf.json` needs a new entry containing the stats and framedata of Gala_Cube, the structure should be consistent with existing entries.
+- `/conf/adv/Gala_Cube.json` needs to be created, usually populated with from `AdvConf.py`. The majority of generic mechanics such as SP gain, buffs, and skill modifiers are described in the form of hitattr objects, consult advbase.py hitattr_make to see how they are consumed.
 - `/conf/skillshare.json` can be generated from `dl-datamine` or manually updated with Gala_Cube's skill share.
-- `/conf/chains.json` needs a new entry if Gala_Cube has a unique combination of coab and chain coab. The syntax is same as abilities. Note that the entries are sorted by element, unlike `advconf.json`.
-- `/adv/Gala_Cube.py` should contain the actual implementation, details of how to implement the character varies greatly, look to other adv.py files for inspiration. Consult the [contributor's guide](https://github.com/dl-stuff/dl/wiki/Contributor) for what an typical adv.py looks like 
-  - Most of the classes you need are in `/core/advbase.py`
-  - Alt combo and alt FS classes are in `/module/x_alt.py`
-  - Bleed is in `/module/bleed.py`
-  - Skills may behave differently when shared or crash due to lack of adventurer specific attributes. To account for these things, implement the static method `prerun_skillshare(adv, dst)`. There is a dummy function and a dummy class in `/core/dummy.py` to use in place of real classes.
+- `/conf/chains.json` needs a new entry if Gala_Cube has a unique combination of coab and chain coab. The syntax is same as abilities. Note that the entries are sorted by element.
+- `/adv/gala_cube.py` should contain any additional implementation that the hitattr system alone cannot handle. For some reoccuring mechanics like stances, you can subclass things in `module/template.py`.
 
 ### Adding a new dragon
-To implement a new dragon, the `/slot/d/<element>.py` file needs to be edited with a new class. 
-- `ele` and `att` is the dragon's element and max attack stat
-- `a` is a list of the dragon's ability parameters
-- `dragonform` is a dictionary containing the framedata of the dragon's shapeshift.
-- depending on their aura/skill, the `ds_skill` and `oninit` may need to be implemented.
+To implement a new dragon, first generate new dragon confs with AdvConf.py, then if they require special implementation, add a new subclass of `DragonBase` in `core/slots.py`.
 
 ### Adding a new wyrmprint
-To implement a new wyrmprint, the /slot/a/all.py file needs to be edited with a new class.
-- `att` is the max attack stat
-- `a` is the abilities
-- new abilities on wyrmprints should be implemented in `/ability/__init__.py` since they are more likely to be reused down the line
+Wyrmprints are 100% automated, but if there are new abilities, they should be implemented in `core/ability.py`.
 
 ## Nitty Gritty Details
 
-### Modifiers - `/core/advbase.py`
+### Modifiers - `/core/modifiers.py`
 Modifiers refer to damage modifiers used in `dmg_formula`, in `/core/advbase.py`. Each modifier belongs to a type (att, crit, sd, fs, killer) that defines the general target of the modifier and a order where mods of the same order are additive, while mods of different orders are multiplicative. Generally, modifiers should be accessed through abilities and buffs instead of directly, and the value of a modifier should be queried through `self.mod(name)`.
 
-### Abilities - `/ability/__init__.py`
+### Abilities - `/core/ability.py`
 At runtime, the various ability params attached to adventurers, prints, dragons, and weapons are processed and then initialized in `/slot/__init__.py`.
 
 The parameters of an ability generally take this format:
@@ -72,11 +61,15 @@ Affliction efficiency is done by computing expected value. The states are update
 ### Log - `/core/log.py`
 Various functions make calls to log to record damage inflicted, skill use, and so on. It is then read by `/core/simulation.py` to produce outputs.
 
-### ACL - `/core/acl.py`
-ACL is the domain specific language used for adventurer logic, and this is where it is transpiled to python.
+### ACL - `/core/acl.py` and `/core/acl.lark`
+ACL is the domain specific language used for adventurer logic. The parse tree derived from the acl input drives the simulation.
 
 ### Config - `/core/config.py`
 A dict that supports multilevel attribute access, for holding sim settings.
 
+### Extra Modules - `/module`
+* `bleed.py`: covers bleed DOT mechanics
+* `template.py`: some subclasses of Adv for things like stance and rng on crit.
+
 ### CTX - `/core/ctx.py`
-Some black magic stuff.
+Actual black magic stuff.
