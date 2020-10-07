@@ -40,4 +40,4 @@ After doing all of that, commit the `www` repository.
 ## Updating the UI
 Make edits in `wwwsrc`, run `npm run serve` to test locally or `npm run build` to build and copy files to `www`. 
 
-Once `www` changes are pushed, return to `wwwsrc` and run the purgh.sh file to update the CN mirror for the chart. (You can view the CN mirror here: https://mushymato.github.io/dl-sim-vue/cn)
+Once `www` changes are pushed, return to `wwwsrc` and run the purge.sh file to update the CN mirror for the chart. (You can view the CN mirror here: https://mushymato.github.io/dl-sim-vue/cn)
