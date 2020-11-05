@@ -54,11 +54,9 @@ The `abilityclassname` portion of the first param should be a key of `ability_di
 After constructing the class, the `oninit` function is called to do any initialization that requires a reference to the `adv` instance.
 
 ### Actions - `/core/advbase.py`
-Each action in the game is abstracted as startup -> proc -> recovery. Actions can be interrupted by other actions during startup such that proc does not occur, and canceled by other actions during recovery after the proc has already executed.
+Each action in the game is abstracted as startup -> proc -> recovery. Actions can be interrupted by other actions during startup such that proc does not occur, and canceled by other actions during recovery after the proc has already executed. A action can have multiple hitattrs attached, and if the hitattr does not have `msl` set, it will be removed from timeline when the overall action is cancelled. 
 
-DPS simulation is essentially a series of actions performed by the character, based on ACL logic. The sim's system of actions is not as fine grained as the actual game, where a single action can have multiple proc. 
-
-In terms of implementing a single character, defining the behavior of various `_proc` functions is generally enough. Certain actions such as multilevel force strike may require special handling, due to the sim being designed before those systems were in game. For alt fs and alt combo, x_alt.py contains classes to handle the set up of alternate action and procs.
+Whether or not an action can be canceled/interrupted by another action is defined with the `interrupt` and `cancel fields in conf. Sometimes, the cancel is only allowed after a certain number of seconds.
 
 ### Dragonforms - `/core/dragonform.py`
 Dragons are implemented as a special Action that does not follow standard behavior of actions described above. The class is really a handler that manages multiple actions, while pretending to be an Action class to be compatible with normal ACL
@@ -67,7 +65,7 @@ Dragons are implemented as a special Action that does not follow standard behavi
 Affliction efficiency is done by computing expected value. The states are updated when the adventurer casts affliction and when the timer expires. This expected value is used to calculate the damage of DoT and the efficiency of various abilities, most notably killers.
 
 ### Log - `/core/log.py`
-Various functions make calls to log to record damage inflicted, skill use, and so on. It is then read by `/core/simulation.py` to produce outputs.
+Various functions make calls to log to record damage inflicted, skill use, and so on. It is then read by `/core/simulation.py` to produce outputs. Datapoints are also recorded through log, for purpose of custom sim graph displays.
 
 ### ACL - `/core/acl.py` and `/core/acl.lark`
 ACL is the domain specific language used for adventurer logic. The parse tree derived from the acl input drives the simulation.
