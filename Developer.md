@@ -7,7 +7,7 @@
 
 [mushymato.github.io](https://github.com/Mushymato/mushymato.github.io): This is the repo of the github userpage currently serving the chart, it is set up as a submodule to `dl`, under `/www`. Since it is a user page, the `mushymato` part should be changed to your username. Of course you can change the deployment structure to deploy it elsewhere as long as you make corresponding changes in `dl` and `dlsim-vue`.
 
-[dl-datamine](https://github.com/dl-stuff/dl-datamine): This is the datamine repo that helps with sim. The two relevant files are [/exporter/SkillShare.py](https://github.com/dl-stuff/dl-datamine/blob/master/exporter/SkillShare.py) that generates skillshare.json and (/exporter/AdvConf.py)[https://github.com/dl-stuff/dl-datamine/blob/master/exporter/AdvConf.py] which generates adventurer, dragon, weapontype, and wyrmprint conf json files. The pipeline of that repo does not work out of the box as some code related to manifest parsing is not public, but manifests are archived there.
+[dl-datamine](https://github.com/dl-stuff/dl-datamine): This is the datamine repo that helps with sim. The two relevant files are [/exporter/SkillShare.py](https://github.com/dl-stuff/dl-datamine/blob/master/exporter/SkillShare.py) that generates skillshare.json and [/exporter/AdvConf.py](https://github.com/dl-stuff/dl-datamine/blob/master/exporter/AdvConf.py) which generates adventurer, dragon, weapontype, and wyrmprint conf json files. The pipeline of that repo does not work out of the box as some code related to manifest parsing is not public, but manifests are archived there.
 
 ## Deployment Instructions
 [Chart](https://github.com/dl-stuff/dl/wiki/ChartDeploy)
