@@ -18,7 +18,7 @@
 
 ### Adding a new adventurer
 To implement a new adventurer (let's say Gala_Cube), the following files need to be edited:
-- `/conf/adv/Gala_Cube.json` needs to be created, usually populated with from `AdvConf.py`. The majority of generic mechanics such as SP gain, buffs, and skill modifiers are described in the form of hitattr objects, consult advbase.py hitattr_make to see how they are consumed.
+- `/conf/adv/Gala_Cube.json` needs to be created, usually populated with from `dl-datamine/AdvConf.py`. The majority of generic mechanics such as SP gain, buffs, and skill modifiers are described in the form of hitattr objects, consult advbase.py hitattr_make to see how they are consumed.
 - `/conf/skillshare.json` can be generated from `dl-datamine` or manually updated with Gala_Cube's skill share.
 - `/conf/chains.json` needs a new entry if Gala_Cube has a unique combination of coab and chain coab. The syntax is same as abilities. Note that the entries are sorted by element.
 - `/adv/gala_cube.py` should contain any additional implementation that the hitattr system alone cannot handle. For some reoccuring mechanics like stances, you can subclass things in `module/template.py`.
