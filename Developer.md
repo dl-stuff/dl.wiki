@@ -30,7 +30,6 @@ variants = {None: Gala_Cube}
 ```
 - `/conf/skillshare.json` can be generated from `dl-datamine` or manually updated with Gala_Cube's skill share.
 - `/conf/chains.json` needs a new entry if Gala_Cube has a unique combination of coab and chain coab. The syntax is same as abilities. Note that the entries are sorted by element.
-- `/adv/gala_cube.py` should contain any additional implementation that the hitattr system alone cannot handle. For some reoccuring mechanics like stances, you can subclass things in `module/template.py`.
 
 ### Adding a new dragon
 To implement a new dragon, first generate new dragon confs with AdvConf.py, then if they require special implementation, add a new subclass of `DragonBase` in `core/slots.py`.
