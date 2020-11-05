@@ -56,7 +56,7 @@ After constructing the class, the `oninit` function is called to do any initiali
 ### Actions - `/core/advbase.py`
 Each action in the game is abstracted as startup -> proc -> recovery. Actions can be interrupted by other actions during startup such that proc does not occur, and canceled by other actions during recovery after the proc has already executed. A action can have multiple hitattrs attached, and if the hitattr does not have `msl` set, it will be removed from timeline when the overall action is cancelled. 
 
-Whether or not an action can be canceled/interrupted by another action is defined with the `interrupt` and `cancel fields in conf. Sometimes, the cancel is only allowed after a certain number of seconds.
+Whether or not an action can be canceled/interrupted by another action is defined with the `interrupt` and `cancel` fields in conf. Sometimes, the cancel is only allowed after a certain number of seconds.
 
 ### Dragonforms - `/core/dragonform.py`
 Dragons are implemented as a special Action that does not follow standard behavior of actions described above. The class is really a handler that manages multiple actions, while pretending to be an Action class to be compatible with normal ACL
