@@ -18,7 +18,7 @@
 
 ### Adding a new adventurer
 To implement a new adventurer (let's say Gala_Cube), the following files need to be edited:
-- `/conf/adv/Gala_Cube.json` needs to be created, usually populated with from `AdvConf.py`. The majority of generic mechanics such as SP gain, buffs, and skill modifiers are described in the form of hitattr objects, consult advbase.py hitattr_make to see how they are consumed.
+- `/conf/adv/Gala_Cube.json` needs to be created, usually populated with data from `AdvConf.py`. The majority of generic mechanics such as SP gain, buffs, and skill modifiers are described in the form of hitattr objects, consult advbase.py hitattr_make to see how they are consumed.
 - If special implementation is needed, create `adv/gala_cube.py` like so:
 ```py
 from core.advbase import *
